@@ -1,0 +1,274 @@
+@import url("checkbox.css");
+@import url("./inter/web/inter.css");
+@import url("./font-awesome/css/all.css");
+
+body {
+    font-family: Inter;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+}
+.tab > div > h1 {
+    color: #7C3AED;
+    border-bottom: 3px solid #7C3AED;
+}
+
+/* NAVIGATION */
+
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin: .5rem;
+    border-radius: .25rem;
+    
+}
+
+nav button {
+    border: none;
+    border-bottom: 3px solid #E0E0E0;
+    width: 100%;
+    height: 100%;
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 1rem;
+    padding-block: .75rem;
+    background: none;
+    transition: .2s all;
+    
+}
+nav button.selected {
+    border-color: #7C3AED;
+}
+
+.tab {
+    display: none;   
+    margin: .5rem;
+}
+.tab-open {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+
+
+/* TODO LIST SECTION */
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    border: 2px solid #E0E0E0;
+}
+
+.todo {
+    padding:.65rem .5rem;
+    border-radius: 12px;
+    margin: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.todo:not(:last-child) {
+    border-bottom: 2px solid #E0E0E0;
+}
+
+.todos .input-group, .notes .input-group:first-child, .budgeting .input-group {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    padding: 10px;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    transition: all .2s;
+    align-items: center; 
+    gap: 5px;
+}
+.input-group:has(input:focus) {
+    border-color: #7C3AED;
+}
+
+input[type="text"], input[type=number] {
+    border: none;
+    outline: 0;
+    width: 100%;
+    font-family: Inter;
+}
+input[type="text"]:focus, input[type=number]:focus {
+    outline: 0;
+}
+
+select {
+    border: 2px solid #E0E0E0;
+    padding: .5rem;
+    border-radius: 16px;
+    background: none;
+    font-family: Inter;
+    transition: all .2s;
+}
+select:focus {
+    border-color: #7C3AED;
+}
+
+.todos button, .todos input[type="submit"], .budgeting input[type=submit] {
+    background: none;
+    border: 2px solid #7C3AED;
+    border-radius: 50%;
+    font-weight: 900;
+    color: #7C3AED;
+    transition: .2s all;
+}
+
+.todos button:active, .todos input[type="submit"]:active, .budgeting input[type=submit]:active {
+    background: #7C3AED;
+    color: white;
+} 
+
+
+button:has(.fa-solid) {
+    aspect-ratio: 1 / 1;
+}
+.fa-solid {
+    color: #7C3AED;
+}
+
+/* NOTES SECTION */
+textarea {
+    width: 95%;
+    min-height: 100px;
+    border: 2px solid #E0E0E0;
+    padding: .5rem;
+    border-radius: 12px;
+    transition: all .2s;
+    font-family: Inter;
+}
+textarea:focus {
+    outline: none;
+    border-color: #7C3AED;
+}
+
+.notes input[type="submit"] {
+    font-family: Inter;
+    border: 2px solid #7C3AED;
+    border-radius: 12px;
+    background: white;
+    color: black;
+    padding: .5rem;
+    width: 100%;
+    transition: .2s all;
+}
+.notes input[type="submit"]:hover {
+    background: #7C3AED;
+    color: white;
+}
+
+.note {
+    padding: 1rem;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    transition: .2s all;
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1 1 auto;
+    min-height: 100px;
+}
+.note:hover {
+    border-color:#7C3AED;
+}
+.note-list {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    overflow: scroll;
+}
+
+.note button {
+    aspect-ratio: 1/1;
+    border: 2px solid #7C3AED;
+    color: #7C3AED;
+    background: 0;
+    border-radius: 50%;
+    transition: .2s all;
+}
+
+.note button:hover {
+    background: #7C3AED;
+    color:white;
+}
+
+.note > div {
+    align-self: end;
+    
+}
+.note > div:first-child {
+    width: min-content;
+height: max-content;
+}
+.note > span {
+    word-wrap: break-word;
+    white-space: normal;
+    overflow: scroll;
+}
+
+
+
+/* BUDGETING */
+canvas {
+    width: 375px;
+    aspect-ratio: 1 / 1;
+    margin: auto;
+}
+
+.net-income {
+    color: green;
+    font-size: 3rem;
+    margin: 0;
+}
+
+#add-income.input-group div:last-child, #add-expense.input-group div:last-child {
+    display: flex;
+    flex-direction: row;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: .25rem;
+}
+
+.income, .expense {
+    display: flex;
+    justify-content: space-between;
+    border: 2px solid #e0e0e0;
+    padding: .5rem;
+    border-radius: 12px;
+    align-items: center;
+}
+.income button, .expense button {
+    border-radius: 50%;
+    background: none;
+    border: 2px solid #7C3AED;
+    transition: all .2s;
+}
+.income button:hover, .expense button:hover {
+    background: #7C3AED;
+    color: white !important;
+}
+.income-name, .expense-name {
+    border-right: 2px solid #E0E0E0;
+    padding-right: .5rem
+}
+.income-amount {
+    color: green;
+}
+.expense-amount {
+    color: red;
+}
+.income-list {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}

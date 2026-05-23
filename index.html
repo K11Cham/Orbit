@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit</title>
+
+  <link rel="stylesheet" href="style.css" type="text/css" />
+  <script src="chart.js" type="text/javascript" charset="utf-8" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <nav>
+    <button id="todos-tab-btn" data-tab="todos">To-do list</button>
+    <button id="notes-tab-btn" data-tab="notes">Notes</button>
+    <button id="budgeting-tab-btn" data-tab="budgeting">Budgeting</button>
+  </nav>
+
+  <main>
+    <section class="tab todos">
+      <div>
+        <h1>To-do List</h1>
+
+        <p><span class="fa-solid fa-angle-right"></span>Here you can create a list of tasks for you to keep track of.</p>
+        <p><span class="fa-solid fa-angle-right"></span>To add a task, press the Add task(+) button.</p>
+        <p><span class="fa-solid fa-angle-right"></span>To remove a task, click the trash button on it.</p>
+        <p><span class="fa-solid fa-angle-right"></span>To mark a task as completed, press the checkmark next to it.</p>
+        <h2>Filters</h2>
+        <div class="input-group">
+          <span class="fa-solid fa-search"></span>
+          <input type="text" placeholder="Search for tasks..." id="todo-search-input">
+          <select id="todo-filter-input">
+            <option value="all">All</option>
+            <option value="uncompleted">Uncompleted</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <h2>Tasks</h2>
+        <form class="input-group" id="add-todo">
+          <input type="text" placeholder="Add new task..." id="add-todo-input" />
+          <input type="submit" value="+">
+        </form>
+
+        <div class="todo-list"></div>
+      </div>
+    </section>
+
+    <section class="tab notes">
+      <div>
+        <h1>Notes</h1>
+
+        <p><span class="fa-solid fa-angle-right"></span>Here you can create notes to look back on.</p>
+        <p><span class="fa-solid fa-angle-right"></span>To add a note, press the Add note(+) button and type out your note. (HTML is allowed for formatting)</p>
+        <p><span class="fa-solid fa-angle-right"></span>To remove a note, click the trash button next to it.</p>
+        <h2>Note Lists</h2>
+        <form class="input-group" id="add-note">
+          <textarea placeholder="Add new note..."></textarea>
+          <input type="submit" value="+ Add new note">
+        </form>
+      </div>
+      <div>
+        <div class="input-group">
+          <span class="fa-solid fa-search"></span>
+          <input type="text" placeholder="Search for notes..." id="note-search-input">
+        </div>
+        <div class="note-list"></div>
+      </div>
+    </section>
+
+    <section class="tab budgeting">
+      <div>
+        <h1>Budgeting Tool</h1>
+        <p>Track your income and expenditure.</p>
+
+        <h2>Income sources</h2>
+        <form class="input-group" id="add-income">
+          <input type="text" placeholder="Add an income source..." id="add-income-input" required />
+          <div>
+            <input type="number" placeholder="Amount" id="add-income-amount" required />
+            <input type="submit" value="+">
+          </div>
+        </form>
+        <div class="income-list"></div>
+
+        <h3>Expenses</h3>
+        <form class="input-group" id="add-expense">
+          <input type="text" placeholder="Add an expense..." id="add-expense-input" />
+          <div>
+            <input type="number" placeholder="Amount" id="add-expense-amount" />
+            <input type="submit" value="+">
+          </div>
+        </form>
+        <div class="expense-list"></div>
+      </div>
+      <div>
+        <h2 class="net-income"><span class="fa-solid fa-cash"></span>D0</h2>
+        <canvas></canvas>
+      </div>
+    </section>
+  </main>
+
+  <div class="dialogs">
+    <dialog>
+      <div>
+        <h1>Edit todo</h1>
+      </div>
+      <div>
+        <p>Please enter the new name for the task:</p>
+      </div>
+      <div></div>
+    </dialog>
+  </div>
+
+</body>
+
+</html>
