@@ -1,122 +1,274 @@
 <!DOCTYPE html>
-<html>
-
+<html data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orbit</title>
 
-  <link rel="stylesheet" href="style.css" type="text/css" />
-  <script src="chart.js" type="text/javascript" charset="utf-8" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="checkbox.css">
+  <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-
 <body>
 
-  <nav>
-    <button id="todos-tab-btn" data-tab="todos">To-do list</button>
-    <button id="notes-tab-btn" data-tab="notes">Notes</button>
-    <button id="budgeting-tab-btn" data-tab="budgeting">Budgeting</button>
-  </nav>
+  <!-- ─── HEADER ─────────────────────────────────────────────────────────── -->
+  <header>
+    <span class="logo"><span class="fa-solid fa-circle-dot"></span> Orbit</span>
 
+    <nav>
+      <button data-tab="todos">
+        <span class="fa-solid fa-list-check"></span> To-do
+      </button>
+      <button data-tab="notes">
+        <span class="fa-solid fa-note-sticky"></span> Notes
+      </button>
+      <button data-tab="budgeting">
+        <span class="fa-solid fa-wallet"></span> Budget
+      </button>
+    </nav>
+
+    <div class="settings-wrapper">
+      <button class="settings-btn" id="settings-btn" aria-label="Settings">
+        <span class="fa-solid fa-gear"></span>
+      </button>
+      <div class="settings-dropdown" id="settings-dropdown">
+        <div class="settings-label">Appearance</div>
+        <div class="settings-item">
+          <span class="fa-solid fa-moon settings-item-icon"></span>
+          <span>Dark mode</span>
+          <label class="s-toggle">
+            <input type="checkbox" id="dark-mode-toggle">
+            <span class="s-toggle-track"><span class="s-toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-label">Budget</div>
+        <div class="settings-item">
+          <span class="fa-solid fa-coins settings-item-icon"></span>
+          <span>Currency</span>
+          <select id="currency-select" class="settings-select">
+            <option value="D">D · Dalasi</option>
+            <option value="$">$ · Dollar</option>
+            <option value="€">€ · Euro</option>
+            <option value="£">£ · Pound</option>
+            <option value="₦">₦ · Naira</option>
+            <option value="¥">¥ · Yen</option>
+            <option value="₹">₹ · Rupee</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ───────────────────────────────────────────────────────────── -->
   <main>
-    <section class="tab todos">
-      <div>
-        <h1>To-do List</h1>
 
-        <p><span class="fa-solid fa-angle-right"></span>Here you can create a list of tasks for you to keep track of.</p>
-        <p><span class="fa-solid fa-angle-right"></span>To add a task, press the Add task(+) button.</p>
-        <p><span class="fa-solid fa-angle-right"></span>To remove a task, click the trash button on it.</p>
-        <p><span class="fa-solid fa-angle-right"></span>To mark a task as completed, press the checkmark next to it.</p>
+    <!-- TODOS -->
+    <section class="tab todos">
+      <div class="tab-sidebar">
+        <h1>To-do List</h1>
+        <p>Keep track of your tasks. Check them off as you go.</p>
+
+        <h2>Add task</h2>
+        <form class="input-group" id="add-todo">
+          <input type="text" placeholder="New task…" id="add-todo-input" autocomplete="off" />
+          <button type="submit"><span class="fa-solid fa-plus"></span></button>
+        </form>
+
         <h2>Filters</h2>
-        <div class="input-group">
-          <span class="fa-solid fa-search"></span>
-          <input type="text" placeholder="Search for tasks..." id="todo-search-input">
+        <div class="filter-group">
+          <div class="input-group">
+            <span class="fa-solid fa-search"></span>
+            <input type="text" placeholder="Search tasks…" id="todo-search-input">
+          </div>
           <select id="todo-filter-input">
-            <option value="all">All</option>
+            <option value="all">All tasks</option>
             <option value="uncompleted">Uncompleted</option>
             <option value="completed">Completed</option>
           </select>
         </div>
       </div>
 
-      <div>
+      <div class="tab-content">
         <h2>Tasks</h2>
-        <form class="input-group" id="add-todo">
-          <input type="text" placeholder="Add new task..." id="add-todo-input" />
-          <input type="submit" value="+">
-        </form>
-
         <div class="todo-list"></div>
       </div>
     </section>
 
+    <!-- NOTES -->
     <section class="tab notes">
-      <div>
+      <div class="tab-sidebar">
         <h1>Notes</h1>
+        <p>Jot things down. Supports rich text formatting.</p>
 
-        <p><span class="fa-solid fa-angle-right"></span>Here you can create notes to look back on.</p>
-        <p><span class="fa-solid fa-angle-right"></span>To add a note, press the Add note(+) button and type out your note. (HTML is allowed for formatting)</p>
-        <p><span class="fa-solid fa-angle-right"></span>To remove a note, click the trash button next to it.</p>
-        <h2>Note Lists</h2>
-        <form class="input-group" id="add-note">
-          <textarea placeholder="Add new note..."></textarea>
-          <input type="submit" value="+ Add new note">
-        </form>
-      </div>
-      <div>
+        <h2>Add note</h2>
+        <button class="btn btn-purple btn-full" id="new-note-btn">
+          <span class="fa-solid fa-plus"></span> New Note
+        </button>
+
+        <h2 style="margin-top:1.25rem">Search</h2>
         <div class="input-group">
           <span class="fa-solid fa-search"></span>
-          <input type="text" placeholder="Search for notes..." id="note-search-input">
+          <input type="text" placeholder="Search notes…" id="note-search-input">
         </div>
+      </div>
+
+      <div class="tab-content">
         <div class="note-list"></div>
       </div>
     </section>
 
+    <!-- BUDGETING -->
     <section class="tab budgeting">
-      <div>
-        <h1>Budgeting Tool</h1>
-        <p>Track your income and expenditure.</p>
+      <div class="budget-columns">
 
-        <h2>Income sources</h2>
-        <form class="input-group" id="add-income">
-          <input type="text" placeholder="Add an income source..." id="add-income-input" required />
-          <div>
-            <input type="number" placeholder="Amount" id="add-income-amount" required />
-            <input type="submit" value="+">
-          </div>
-        </form>
-        <div class="income-list"></div>
+        <div class="budget-col">
+          <h2 class="col-heading income-heading">
+            <span class="fa-solid fa-arrow-trend-up"></span> Income
+          </h2>
+          <form class="input-group" id="add-income">
+            <input type="text"   placeholder="Source name…"  id="add-income-input"  autocomplete="off" required />
+            <input type="number" placeholder="Amount"        id="add-income-amount" min="0.01" step="0.01" required />
+            <button type="submit"><span class="fa-solid fa-plus"></span></button>
+          </form>
+          <div class="income-list budget-list"></div>
+        </div>
 
-        <h3>Expenses</h3>
-        <form class="input-group" id="add-expense">
-          <input type="text" placeholder="Add an expense..." id="add-expense-input" />
-          <div>
-            <input type="number" placeholder="Amount" id="add-expense-amount" />
-            <input type="submit" value="+">
-          </div>
-        </form>
-        <div class="expense-list"></div>
+        <div class="budget-col">
+          <h2 class="col-heading expense-heading">
+            <span class="fa-solid fa-arrow-trend-down"></span> Expenses
+          </h2>
+          <form class="input-group" id="add-expense">
+            <input type="text"   placeholder="Expense name…" id="add-expense-input"  autocomplete="off" />
+            <input type="number" placeholder="Amount"        id="add-expense-amount" min="0.01" step="0.01" />
+            <button type="submit"><span class="fa-solid fa-plus"></span></button>
+          </form>
+          <div class="expense-list budget-list"></div>
+        </div>
+
       </div>
-      <div>
-        <h2 class="net-income"><span class="fa-solid fa-cash"></span>D0</h2>
+
+      <div class="budget-summary">
+        <div class="summary-card">
+          <span class="summary-label">Net balance</span>
+          <span class="net-income">D0.00</span>
+        </div>
+        <div class="summary-breakdown">
+          <div class="summary-mini income-mini">
+            <span class="fa-solid fa-arrow-up"></span>
+            <span id="income-total">D0.00</span>
+          </div>
+          <div class="summary-mini expense-mini">
+            <span class="fa-solid fa-arrow-down"></span>
+            <span id="expense-total">D0.00</span>
+          </div>
+        </div>
         <canvas></canvas>
+        <button class="btn btn-ghost btn-full" id="export-budget-btn">
+          <span class="fa-solid fa-download"></span> Export CSV
+        </button>
       </div>
     </section>
+
   </main>
 
-  <div class="dialogs">
-    <dialog>
-      <div>
-        <h1>Edit todo</h1>
+  <!-- ─── GENERIC MODAL ──────────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Confirm</h3>
+        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close">
+          <span class="fa-solid fa-xmark"></span>
+        </button>
       </div>
-      <div>
-        <p>Please enter the new name for the task:</p>
-      </div>
-      <div></div>
-    </dialog>
+      <div class="modal-body"   id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
   </div>
 
-</body>
+  <!-- ─── NOTE PREVIEW MODAL ────────────────────────────────────────────── -->
+  <div id="note-preview-overlay" class="modal-overlay note-preview-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box note-preview-box">
+      <div class="modal-header">
+        <span class="modal-title">Note</span>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <button class="btn btn-ghost" id="note-preview-edit" style="padding:.35rem .75rem;font-size:.8rem">
+            <span class="fa-solid fa-pen"></span> Edit
+          </button>
+          <button class="modal-close-btn" id="note-preview-close" aria-label="Close">
+            <span class="fa-solid fa-xmark"></span>
+          </button>
+        </div>
+      </div>
+      <div class="note-preview-meta-bar">
+        <span id="note-preview-meta" class="note-preview-meta-text"></span>
+      </div>
+      <div class="note-preview-body" id="note-preview-body"></div>
+    </div>
+  </div>
 
+  <!-- ─── NOTE EDITOR MODAL ─────────────────────────────────────────────── -->
+  <div id="note-editor-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box note-editor-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="note-editor-title">Note</h3>
+        <button class="modal-close-btn" id="note-editor-close" aria-label="Close">
+          <span class="fa-solid fa-xmark"></span>
+        </button>
+      </div>
+
+      <div class="editor-tabs">
+        <button class="editor-tab-btn active" data-etab="edit">
+          <span class="fa-solid fa-pen-to-square"></span> Edit
+        </button>
+        <button class="editor-tab-btn" data-etab="preview">
+          <span class="fa-solid fa-eye"></span> Preview
+        </button>
+      </div>
+
+      <div class="editor-toolbar" id="editor-toolbar">
+        <button data-cmd="bold"          title="Bold (Ctrl+B)">       <span class="fa-solid fa-bold"></span>              </button>
+        <button data-cmd="italic"        title="Italic (Ctrl+I)">     <span class="fa-solid fa-italic"></span>            </button>
+        <button data-cmd="underline"     title="Underline (Ctrl+U)">  <span class="fa-solid fa-underline"></span>         </button>
+        <button data-cmd="strikeThrough" title="Strikethrough">       <span class="fa-solid fa-strikethrough"></span>     </button>
+        <div class="toolbar-sep"></div>
+        <button data-cmd="formatBlock"   data-val="h2" title="Heading">  <span class="fa-solid fa-heading"></span>        </button>
+        <button data-cmd="formatBlock"   data-val="p"  title="Paragraph"><span class="fa-solid fa-paragraph"></span>      </button>
+        <div class="toolbar-sep"></div>
+        <button data-cmd="insertUnorderedList" title="Bullet list">   <span class="fa-solid fa-list-ul"></span>           </button>
+        <button data-cmd="insertOrderedList"   title="Numbered list"> <span class="fa-solid fa-list-ol"></span>           </button>
+        <div class="toolbar-sep"></div>
+        <button data-cmd="justifyLeft"   title="Align left">          <span class="fa-solid fa-align-left"></span>        </button>
+        <button data-cmd="justifyCenter" title="Center">              <span class="fa-solid fa-align-center"></span>      </button>
+        <button data-cmd="justifyRight"  title="Align right">         <span class="fa-solid fa-align-right"></span>       </button>
+        <div class="toolbar-sep"></div>
+        <button data-cmd="removeFormat"  title="Clear formatting">    <span class="fa-solid fa-text-slash"></span>        </button>
+      </div>
+
+      <div class="editor-area"    id="editor-area"    contenteditable="true" spellcheck="true"></div>
+      <div class="editor-preview" id="editor-preview"></div>
+
+      <div class="editor-meta">
+        <span id="editor-char-count" class="editor-charcount">0 chars</span>
+        <span class="editor-hint">Ctrl+S to save</span>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="note-editor-cancel">Cancel</button>
+        <button class="btn btn-purple" id="note-editor-save">
+          <span class="fa-solid fa-floppy-disk"></span> Save note
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TOAST CONTAINER ───────────────────────────────────────────────── -->
+  <div id="toast-container" aria-live="polite"></div>
+
+</body>
 </html>
