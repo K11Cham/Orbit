@@ -1,6 +1,6 @@
 # Orbit
 
-Orbit is a project I developed for the Hack4Gambia hackathon in 2024. I built the whole thing on a tablet, without any AI, at 14.
+Orbit is a project I developed for the Hack4Gambia hackathon in 2025. I built the whole thing on a tablet, without any AI, at 14.
 My computer wasn't working at the time. 
 Crazy timing, but i couldnt pass on the oppurtunity.
 
